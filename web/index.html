@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route planner · DispatchLab</title><link rel="stylesheet" href="style.css">
+</head><body>
+<header><nav>
+<div class="brand"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 5h14v14H5zM5 5l14 14M12 5v7H5"/></svg>DispatchLab</div>
+<span class="meta">Local workspace</span></nav></header>
+<main>
+<div class="row intro"><div><div class="eyebrow">Operations research</div><h1>Route planner</h1></div>
+<div class="actions"><button id="demo">New scenario</button><button id="export" class="primary">↓ Export routes</button></div></div>
+<div id="error" role="alert"></div>
+<div class="metrics">
+<div class="metric"><small>Distance saved</small><b id="m0">–</b></div>
+<div class="metric"><small>Optimized km</small><b id="m1">–</b></div>
+<div class="metric"><small>Depot trips</small><b id="m2">–</b></div>
+<div class="metric"><small>Total demand</small><b id="m3">–</b></div>
+</div>
+<div class="grid"><div class="stack">
+<section class="panel"><div class="bar"><h2>Service area</h2>
+<div class="actions"><button id="before">Input order</button><button id="after" class="primary">Optimized</button></div></div>
+<canvas id="map" width="1600" height="960" style="touch-action:none;cursor:crosshair" aria-label="Map of delivery stops and routes"></canvas>
+<div class="bar sub"><span>Drag a stop to move it. Click empty space to add a stop.</span><b id="distance"></b></div>
+</section>
+<section class="panel"><div class="bar"><h2>Optimized trips</h2><span class="tag" id="solver">Solving</span></div>
+<div class="scroll"><table><thead><tr><th>Trip</th><th>Stop sequence</th><th>Load</th><th>Distance</th></tr></thead><tbody id="routes"></tbody></table></div>
+</section></div>
+<div class="stack"><section class="panel"><div class="bar"><h2>Planning controls</h2><span id="size" class="tag"></span></div>
+<div class="pad"><label class="row" for="cap">Capacity per trip <output id="capout">20 units</output></label>
+<input id="cap" type="range" min="8" max="60" value="20"><hr>
+<label for="model">Solver</label>
+<select id="model"><option value="auto">Automatic</option><option value="heuristic">Heuristic only</option></select>
+<p>Automatic mode finds the exact minimum for up to 10 stops. Larger scenarios use local search.</p><hr>
+<div class="row"><span>Input order</span><b id="base"></b></div>
+<div class="row"><span>Optimized</span><b id="best" style="color:var(--accent)"></b></div>
+<hr><div class="actions"><button id="small">8-stop demo</button><button id="large">30-stop demo</button></div>
+</div></section>
+<section class="panel"><div class="bar"><h2>Selected stop</h2><span id="stop" class="tag"></span></div><div class="pad">
+<label class="row" for="load">Delivery demand <output id="units"></output></label>
+<input type="range" min="1" max="8" id="load"><hr>
+<div class="row"><span class="sub" id="coords"></span><button id="remove">Remove stop</button></div>
+</div></section></div></div>
+<footer>Simulated 20 × 12 km area · Straight-line distance · Every trip starts and ends at depot D. The background grid is illustrative.</footer>
+</main><script src="ui.js"></script></body></html>
