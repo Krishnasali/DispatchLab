@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+*.pyc
+*.log
+.env
+.DS_Store
+*.mp4
+*.webm
+exports/
+.venv-*/
+.coverage
+.pytest_cache/
+.idea/
+.vscode/
+Thumbs.db
